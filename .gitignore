@@ -1,0 +1,41 @@
+# Heavy bioinformatics binaries & Tier 2/3 data
+*.h5ad
+*.rds
+*.RData
+*.feather
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.bus
+*.idx
+*.mtx
+*.mtx.gz
+*.pdb
+*.txt.gz
+*.annot.gz
+*.zip
+*.tar.gz
+
+# Manuscripts, spreadsheets, high-DPI figure outputs (stored in Tier 2: Drive/Zenodo)
+*.docx
+*.xlsx
+*.pdf
+*.png
+figures/
+data_raw/
+
+# Temporary, SRA, and OS artifacts
+SRR*/
+fasterq.tmp*/
+kallisto/
+kb_output/
+final_qc_data*/
+__pycache__/
+*.pyc
+.DS_Store
+._.DS_Store
+.Rhistory
+wget-log*

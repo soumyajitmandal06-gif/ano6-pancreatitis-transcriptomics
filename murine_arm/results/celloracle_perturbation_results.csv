@@ -1,0 +1,31 @@
+Perturbation,Target_Gene,Mean_Delta_X,CI_2.5%,CI_97.5%,Direction,Statistical_Robustness
+Ano6_KO (Signaling Proxy),Ano6,-0.024985104482854355,-0.025802921586544392,-0.02415837914342595,DECREASE,SIGNIFICANT
+Ano6_KO (Signaling Proxy),Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Ano6_KO (Signaling Proxy),Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Ano6_KO (Signaling Proxy),Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Ano6_KO (Signaling Proxy),Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Rela_KO (NF-kB Motif Driver),Ano6,-0.003749638491088172,-0.0038824238319783923,-0.0036352378504627574,DECREASE,SIGNIFICANT
+Rela_KO (NF-kB Motif Driver),Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Rela_KO (NF-kB Motif Driver),Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Rela_KO (NF-kB Motif Driver),Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Rela_KO (NF-kB Motif Driver),Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Atf6b_KO (ER-Stress Motif Driver),Ano6,0.00022155876484222225,0.00021542384421515578,0.00022710447755101937,INCREASE,SIGNIFICANT
+Atf6b_KO (ER-Stress Motif Driver),Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Atf6b_KO (ER-Stress Motif Driver),Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Atf6b_KO (ER-Stress Motif Driver),Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Atf6b_KO (ER-Stress Motif Driver),Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Elf4_KO (ETS Motif Driver),Ano6,-8.071616671335227e-06,-8.367773237971485e-06,-7.71500871432389e-06,DECREASE,SIGNIFICANT
+Elf4_KO (ETS Motif Driver),Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Elf4_KO (ETS Motif Driver),Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Elf4_KO (ETS Motif Driver),Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Elf4_KO (ETS Motif Driver),Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Pml_KO (Promoter Motif Driver),Ano6,-0.00014183403225584803,-0.00014725488148359346,-0.00013621206058297947,DECREASE,SIGNIFICANT
+Pml_KO (Promoter Motif Driver),Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Pml_KO (Promoter Motif Driver),Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Pml_KO (Promoter Motif Driver),Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Pml_KO (Promoter Motif Driver),Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Combined_4_Motif_TFs_KO,Ano6,-0.003684726565858592,-0.0037752114154204312,-0.0035620097436922303,DECREASE,SIGNIFICANT
+Combined_4_Motif_TFs_KO,Krt8,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Combined_4_Motif_TFs_KO,Krt18,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Combined_4_Motif_TFs_KO,Krt19,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)
+Combined_4_Motif_TFs_KO,Reg3g,0.0,0.0,0.0,NO SHIFT,NS (Crosses 0)

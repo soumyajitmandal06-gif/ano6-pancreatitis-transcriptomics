@@ -1,0 +1,10 @@
+name: isoform_env
+channels:
+  - defaults
+dependencies:
+  - python=3.9
+  - sra-tools
+  - kallisto
+  - hdf5=1.10.2
+  - entrez-direct
+prefix: /home/sonu/miniconda/envs/isoform_env

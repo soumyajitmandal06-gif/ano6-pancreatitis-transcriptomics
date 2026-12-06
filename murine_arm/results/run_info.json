@@ -1,0 +1,14 @@
+{
+	"n_targets": 126126,
+	"n_bootstraps": 0,
+	"n_processed": 78267036,
+	"n_pseudoaligned": 62125779,
+	"n_unique": 27431188,
+	"p_pseudoaligned": 79.4,
+	"p_unique": 35.0,
+	"kallisto_version": "0.52.0",
+	"index_version": 13,
+	"k-mer length": 31,
+	"start_time": "Wed Oct  7 13:56:03 2026",
+	"call": "/home/sonu/miniconda3/envs/kb_env/lib/python3.10/site-packages/kb_python/bins/linux/kallisto/kallisto bus -i index.idx -o kb_output -x 10xv3 -t 2 SRR16947128_1.fastq SRR16947128_2.fastq"
+}

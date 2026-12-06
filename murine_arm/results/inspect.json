@@ -1,0 +1,16 @@
+{
+	"numRecords": 46574465,
+	"numReads": 62125779,
+	"numBarcodes": 1554738,
+	"medianReadsPerBarcode": 1.000000,
+	"meanReadsPerBarcode": 39.959002,
+	"numUMIs": 14381557,
+	"numBarcodeUMIs": 45084044,
+	"medianUMIsPerBarcode": 1.000000,
+	"meanUMIsPerBarcode": 28.997840,
+	"gtRecords": 27981425,
+	"numBarcodesOnOnlist": 764057,
+	"percentageBarcodesOnOnlist": 49.143779,
+	"numReadsOnOnlist": 60554435,
+	"percentageReadsOnOnlist": 97.470705
+}

@@ -1,0 +1,32 @@
+{
+    "workdir": "/mnt/c/Users/USER/pancreas_isoform_project",
+    "version": "0.30.2",
+    "kallisto": {
+        "path": "/home/sonu/miniconda3/envs/kb_env/lib/python3.10/site-packages/kb_python/bins/linux/kallisto/kallisto",
+        "version": "0.52.0"
+    },
+    "bustools": {
+        "path": "/home/sonu/miniconda3/envs/kb_env/lib/python3.10/site-packages/kb_python/bins/linux/bustools/bustools",
+        "version": "0.45.1"
+    },
+    "start_time": "2026-10-07T13:56:01.509936",
+    "end_time": "2026-10-07T14:32:21.577204",
+    "elapsed": 2180.067268,
+    "call": "/home/sonu/miniconda3/envs/kb_env/bin/kb count -i index.idx -g t2g.txt -x 10xv3 -o kb_output -t 2 SRR16947128_1.fastq SRR16947128_2.fastq",
+    "commands": [
+        "kallisto bus -i index.idx -o kb_output -x 10xv3 -t 2 SRR16947128_1.fastq SRR16947128_2.fastq",
+        "bustools sort -o kb_output/tmp/output.s.bus -T kb_output/tmp -t 2 -m 2G kb_output/output.bus",
+        "bustools inspect -o kb_output/inspect.json -w kb_output/10x_version3_whitelist.txt kb_output/tmp/output.s.bus",
+        "bustools correct -o kb_output/tmp/output.s.c.bus -w kb_output/10x_version3_whitelist.txt kb_output/tmp/output.s.bus",
+        "bustools sort -o kb_output/output.unfiltered.bus -T kb_output/tmp -t 2 -m 2G kb_output/tmp/output.s.c.bus",
+        "bustools count -o kb_output/counts_unfiltered/cells_x_genes -g t2g.txt -e kb_output/matrix.ec -t kb_output/transcripts.txt --genecounts --umi-gene kb_output/output.unfiltered.bus"
+    ],
+    "runtimes": [
+        1598.1146247386932,
+        187.44380593299866,
+        77.66413593292236,
+        145.80363130569458,
+        112.78731846809387,
+        49.90945506095886
+    ]
+}
