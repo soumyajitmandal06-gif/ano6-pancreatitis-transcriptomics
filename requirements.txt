@@ -2,8 +2,8 @@ anndata==0.10.9
 array_api_compat==1.11.2
 attrs==26.1.0
 beautifulsoup4==4.15.0
-biopython==1.85
-bleach==6.2.0
+biopython==1.87
+bleach==6.4.0
 certifi==2026.7.22
 charset-normalizer==3.5.2
 click==8.1.8
@@ -47,7 +47,7 @@ packaging==26.3
 pandas==2.3.3
 pandocfilters==1.5.1
 patsy==1.0.3
-pillow==11.3.0
+pillow==13.0.0
 platformdirs==4.4.0
 plotly==7.1.0
 Pygments==2.21.0
@@ -58,7 +58,7 @@ python-dateutil==2.9.0.post0
 pytz==2026.5
 pyzmq==27.2.0
 referencing==0.36.2
-requests==2.32.5
+requests==2.33.0
 rpds-py==0.27.1
 scanpy==1.10.3
 scikit-learn==1.6.1
@@ -67,7 +67,7 @@ seaborn==0.13.2
 session_info==1.0.1
 shortuuid==1.0.13
 six==1.17.0
-soupsieve==2.8.4
+soupsieve==4.0
 statsmodels==0.14.6
 stdlib-list==0.12.0
 threadpoolctl==3.7.0
@@ -78,6 +78,6 @@ traitlets==5.15.1
 typing_extensions==4.16.0
 tzdata==2026.5
 umap-learn==0.5.12
-urllib3==2.6.3
+urllib3==2.8.0
 webencodings==0.5.1
 zipp==3.23.1
