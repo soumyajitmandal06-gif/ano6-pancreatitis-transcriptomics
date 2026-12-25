@@ -26,40 +26,33 @@ AMBER = "#D68910"
 SLATE = "#6C7A89"
 
 dec_df = pd.read_csv("human_arm/results/final_meta/cubic_within_donor_deciles_g21_g22.csv")
-# Detect cohort column
-coh_col = next((c for c in dec_df.columns if "cohort" in c.lower() or "gse" in c.lower()), None)
-dec_col = next(c for c in dec_df.columns if "dec" in c.lower())
 
-fig, (axA, axB) = plt.subplots(1, 2, figsize=(12.6, 4.9), gridspec_kw={"width_ratios": [1.15, 1.0]})
+fig, (axA, axB) = plt.subplots(1, 2, figsize=(12.8, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
 
-# Panel A: Within-Donor 10-Decile Trajectories (log2 Fold-Change vs D0)
-if coh_col is not None:
-    g21 = dec_df[dec_df[coh_col].astype(str).str.contains("212966")].sort_values(dec_col)
-    g22 = dec_df[dec_df[coh_col].astype(str).str.contains("229413")].sort_values(dec_col)
-else:
-    g21 = dec_df.iloc[:10].sort_values(dec_col)
-    g22 = dec_df.iloc[10:20].sort_values(dec_col)
-
+# Panel A: Donor-Weighted Mean ± SEM 10-Decile Trajectories (log2 FC vs Donor D0)
 d_x = np.arange(10)
-for gene, col, mk in [("PRKCA_CPM", BRICK, "o"), ("CAMK2D_CPM", AMBER, "s"), ("ANO6_CPM", STEEL, "^")]:
-    if gene in g21.columns:
-        v21 = g21[gene].values.astype(float)
-        fc21 = np.log2((v21 + 0.5) / (v21[0] + 0.5))
-        axA.plot(d_x, fc21, color=col, marker=mk, lw=2.0, markersize=5.2,
-                 label=f"{gene.replace('_CPM','')} (GSE212966, active ADM)")
-    if gene in g22.columns and len(g22) == 10:
-        v22 = g22[gene].values.astype(float)
-        fc22 = np.log2((v22 + 0.5) / (v22[0] + 0.5))
-        axA.plot(d_x, fc22, color=col, marker=mk, lw=1.4, ls="--", alpha=0.65, markersize=4.2,
-                 label=f"{gene.replace('_CPM','')} (GSE229413, healthy)")
+for coh, ls, alpha_l, lbl_tag in [("GSE212966", "-", 0.95, "GSE212966, active ADM (n=4)"),
+                                   ("GSE229413", "--", 0.65, "GSE229413, healthy (n=6)")]:
+    sub = dec_df[dec_df["Cohort"] == coh].copy()
+    for gene, col, mk in [("PRKCA_CPM", BRICK, "o"), ("CAMK2D_CPM", AMBER, "s"), ("ANO6_CPM", STEEL, "^")]:
+        # Per-donor log2 fold-change relative to each donor's D0
+        piv = sub.pivot(index="Donor", columns="Dec", values=gene)[d_x]
+        fc_mat = np.log2((piv.values + 0.5) / (piv.values[:, [0]] + 0.5))
+        mean_fc = np.mean(fc_mat, axis=0)
+        sem_fc = np.std(fc_mat, axis=0, ddof=1) / np.sqrt(fc_mat.shape[0])
+        axA.plot(d_x, mean_fc, color=col, marker=mk, lw=1.9 if ls == "-" else 1.4,
+                 ls=ls, alpha=alpha_l, markersize=5.0 if ls == "-" else 4.0,
+                 label=f"{gene.replace('_CPM','')} ({lbl_tag})")
+        if ls == "-":
+            axA.fill_between(d_x, mean_fc - sem_fc, mean_fc + sem_fc, color=col, alpha=0.12, lw=0)
 
 axA.axhline(0, color="#333333", lw=0.8, ls=":")
 axA.set_xticks(d_x)
 axA.set_xticklabels([f"D{i}" for i in range(10)])
 axA.set_xlabel("Cubic UMI-Residualized Within-Donor ADM Decile (Mature D0 → High-ADM D9)")
-axA.set_ylabel("log₂ Fold-Change vs. D0 (Donor-Weighted Mean CPM)")
+axA.set_ylabel("Donor-Weighted Mean log₂ FC vs. D0 (± SEM)")
 axA.set_title("A. Continuous ADM Wave: Kinases Surge Above ANO6", loc="left", pad=8)
-axA.legend(frameon=False, loc="upper left", fontsize=7.6, ncol=1)
+axA.legend(frameon=False, loc="upper left", fontsize=7.4, ncol=1)
 
 # Panel B: Direct Mouse vs. Human Dual-Species Regulatory Comparison (TMM log2FC)
 comp_labels = [
@@ -78,7 +71,8 @@ axB.axvline(0, color="#333333", lw=0.9, ls="--")
 axB.barh(yb, vals, height=0.58, color=cols, alpha=0.90)
 for i, (v, pl) in enumerate(zip(vals, p_lbls)):
     if v >= 0:
-        axB.text(v + 0.06, i, f"{v:+.2f} ({pl})", va="center", ha="left", fontsize=8.0, fontweight="bold" if "NS" not in pl else "normal")
+        axB.text(v + 0.06, i, f"{v:+.2f} ({pl})", va="center", ha="left", fontsize=8.0,
+                 fontweight="bold" if "NS" not in pl else "normal")
     else:
         axB.text(0.06, i, f"{v:+.2f} ({pl})", va="center", ha="left", fontsize=8.0, color="#333333")
 
