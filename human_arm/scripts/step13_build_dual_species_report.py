@@ -4,6 +4,16 @@ from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+
+def set_row_cant_split(row):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+
+def set_row_header(row):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
 
 doc = Document()
 
@@ -50,22 +60,30 @@ def add_bullet(lead, body):
     r1.bold = True
     p.add_run(body)
 
-def add_table(headers, rows):
+def add_table(headers, rows, col_widths=None):
     t = doc.add_table(rows=1 + len(rows), cols=len(headers))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.style = "Light Grid Accent 1"
+    t.autofit = False
+    set_row_header(t.rows[0])
+    set_row_cant_split(t.rows[0])
     for j, h in enumerate(headers):
         cell = t.rows[0].cells[j]
+        if col_widths:
+            cell.width = Inches(col_widths[j])
         cell.text = ""
         r = cell.paragraphs[0].add_run(str(h))
         r.bold = True
-        r.font.size = Pt(9.5)
+        r.font.size = Pt(9.2)
     for i, row in enumerate(rows):
+        set_row_cant_split(t.rows[i + 1])
         for j, val in enumerate(row):
             cell = t.rows[i + 1].cells[j]
+            if col_widths:
+                cell.width = Inches(col_widths[j])
             cell.text = ""
             r = cell.paragraphs[0].add_run(str(val))
-            r.font.size = Pt(9.5)
+            r.font.size = Pt(9.2)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 def add_fig(path, caption, width=6.6):
@@ -77,6 +95,7 @@ def add_fig(path, caption, width=6.6):
         cp = doc.add_paragraph()
         cp.alignment = WD_ALIGN_PARAGRAPH.LEFT
         cp.paragraph_format.space_after = Pt(8)
+        cp.paragraph_format.keep_together = True
         r = cp.add_run(caption)
         r.italic = True
         r.font.size = Pt(9.5)
@@ -119,7 +138,8 @@ add_table(
         ["GSE229413", "Healthy Gift-of-Life donors (Carpenter et al., SoupX)", "15,202", "6", "Used author-run SoupX ambient-corrected matrix; fixed space-delimited R metadata & Unicode filename."],
         ["GSE155698", "Whole pancreas: 5 PDAC + 3 AdjNorm (Steele et al.)", "2,575", "8", "Excluded PBMC samples; verified 57.4%–79.3% zymogen fraction & 0.0 median KRT19 across all 8 donors."],
         ["5 Bulk GEO Cohorts", "GSE15471, GSE62452, GSE71989, GSE91035, GSE143754", "N = 306 bulk", "306", "Removed duplicate GSE28735 (subset of GSE62452); accounted for 100% of samples (303 Ctrl/PDAC + 3 CP)."],
-    ]
+    ],
+    col_widths=[1.05, 1.45, 0.95, 0.55, 2.80]
 )
 
 # 3. Zymogen-Compositional Audit & Hurdle Recruitment
@@ -135,7 +155,8 @@ add_table(
         ["SOX9 (ADM TF)", "+6.781 (16/18)", "+5.267 (4.4e-4)", "+4.187 (16/18, 4.4e-4)", "—"],
         ["PPIA (HK Control)", "+1.467 (18/18)", "+0.569 (8.0e-6)", "+0.070 (8/18, 0.702)", "Calibration anchor"],
         ["RPL13A (Ribosomal HK)", "+0.158 (10/18)", "−0.472 (0.0016)", "−0.980 (1/18, 8.4e-4)", "Secretory shutdown"],
-    ]
+    ],
+    col_widths=[1.45, 1.15, 1.25, 1.40, 1.55]
 )
 add_fig("human_arm/figures/FigH1_Zymogen_Audit_and_Hurdle_18Donors.png",
         "Figure H1. (A) Paired Hodges–Lehmann Δ log2 across Raw UMI/cell, Non-Zymogen CPM, and TMM pseudobulk (High-ADM D8–D9 vs. Mature D0–D1, n = 18 donors across 3 human cohorts), benchmarked against housekeeping controls (PPIA = +0.070 under TMM). (B) Two-part hurdle recruitment confirming doubled ANO6 detection (+12.4 pp, P = 5.0 × 10⁻⁴) alongside 5.7×–11.2× recruitment of its rewired human kinases CAMK2D and PRKCA.")
