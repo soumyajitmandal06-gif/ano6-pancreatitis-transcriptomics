@@ -1,0 +1,9 @@
+Site,Region,Context_9AA,pLDDT,Neighbors_10A,Kinase_Motifs
+S5,N-term,MKKMSRNVL,37.59,11,CaMKII/PKA([R/K]xx[S/T]); PKA/PKC([R/K]x[S/T])
+T31,N-term,NLGQTIVPD,29.72,4,Non-canonical
+S38,N-term,PDLGSLESQ,28.36,7,Non-canonical
+S41,N-term,GSLESQHDF,29.02,6,CK2([S/T]xx[D/E])
+S155,N-term,LKNRSSAFG,42.97,7,CaMKII/PKA([R/K]xx[S/T])
+S156,N-term,KNRSSAFGT,40.38,7,PKA/PKC([R/K]x[S/T])
+T160,N-term,SAFGTLNWF,44.78,9,Non-canonical
+S909,C-term,LRPKSE,43.88,4,CaMKII/PKA([R/K]xx[S/T])

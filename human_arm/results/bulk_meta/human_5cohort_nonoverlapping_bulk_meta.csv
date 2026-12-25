@@ -1,0 +1,6 @@
+GSE,Total_N,Counts,N_Ctrl,N_PDAC,Log2FC,Hedges_g,Welch_P
+GSE15471,78,"{'Normal_Adj': np.int64(39), 'PDAC': np.int64(39)}",39,39,0.05,0.198,3.815e-01
+GSE62452,130,"{'PDAC': np.int64(69), 'Normal_Adj': np.int64(61)}",61,69,0.18,0.386,3.145e-02
+GSE71989,22,"{'PDAC': np.int64(13), 'Normal': np.int64(8), 'Unclassified': np.int64(1)}",8,13,-0.031,-0.14,7.559e-01
+GSE91035,50,"{'PDAC': np.int64(25), 'Benign': np.int64(15), 'Normal': np.int64(8), 'CP': np.int64(2)}",23,25,-0.053,-0.116,6.784e-01
+GSE143754,26,"{'Benign': np.int64(15), 'PDAC': np.int64(11)}",15,11,0.186,0.274,4.730e-01
